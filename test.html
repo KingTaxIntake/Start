@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>King Tax · Getting started</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #f7f5f2; }
+  iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+  p { font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #333; max-width: 32em; margin: 20vh auto 0; padding: 0 24px; }
+</style>
+</head>
+<body>
+<script>
+/*
+  King Tax wizard landing page.
+
+  Why this page exists: when a phone browser is signed into more than one Google
+  account, Google rewrites a direct Apps Script link to /macros/u/N/ and shows
+  "Sorry, unable to open the file". Opening the wizard inside this page, as a
+  frame on a non-Google site, avoids that.
+
+  The invitation token stays in the #fragment, which browsers never send to any
+  server. It is handed to the wizard frame the same way.
+*/
+(function () {
+  'use strict';
+  // The wizard's Apps Script web app. Change this one line per environment.
+  var WIZARD = 'https://script.google.com/macros/s/AKfycbydrblpzxz6HkjJ1NQMN5n2SF948VPCRX_WxkIARo8SQdVqLN6f7raItLLoU-ulfm76/exec';
+
+  var match = /^#token=([A-Za-z0-9_-]{43,128})$/.exec(location.hash);
+  if (!match) {
+    var p = document.createElement('p');
+    p.textContent = 'Open the personal invitation link King Tax emailed you, or contact your King Tax team for help.';
+    document.body.appendChild(p);
+    return;
+  }
+  var frame = document.createElement('iframe');
+  frame.title = 'King Tax intake';
+  frame.setAttribute('allow', 'clipboard-write');
+  frame.referrerPolicy = 'no-referrer';
+  frame.src = WIZARD + '#token=' + match[1];
+  document.body.appendChild(frame);
+})();
+</script>
+</body>
+</html>
